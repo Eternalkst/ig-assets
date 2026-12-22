@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Идеи подарков от нейросети</title>
+<meta name="description" content="Готовый запрос: нейросеть сначала задаёт вопросы, потом предлагает 5 точных идей подарка.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0B0805; --card: #15100A; --line: #3A2C16; --txt: #F6EFE2; --mut: #B9AC93; --gold: #F3D27E; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--txt); font-family: 'Manrope', system-ui, sans-serif; line-height: 1.55; font-size: 18px; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 70px; }
+  .hero { text-align: center; padding: 48px 0 18px; }
+  h1 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(30px, 8vw, 44px); line-height: 1.08; }
+  .gold { background: linear-gradient(100deg, #8A5F22, #C9973F 22%, #F7DC94 45%, #FFF6DA 52%, #F7DC94 60%, #C9973F 80%, #8A5F22); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--mut); margin-top: 14px; }
+  h2 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 23px; margin: 32px 0 10px; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 12px; }
+  .item b { color: var(--gold); }
+  .script { background: #221909; border-radius: 12px; padding: 14px; margin-top: 10px; color: #FFF6E6; }
+  .stop { background: #2A1508; border: 1px solid #5A2A12; border-radius: 16px; padding: 18px; margin-top: 24px; font-weight: 800; color: #F2C9A8; }
+  .btn { display: block; text-align: center; margin-top: 12px; padding: 16px; min-height: 44px; border-radius: 14px; background: linear-gradient(180deg, #F7DC94, #D9A94E); color: #1E1609; font-weight: 800; text-decoration: none; }
+  .end { text-align: center; margin-top: 30px; color: var(--mut); }
+  .end a { color: var(--gold); }
+  .q { background: #221909; border-radius: 12px; padding: 14px; margin-top: 10px; color: #FFF6E6; }
+  .cp { margin-top: 10px; width: 100%; min-height: 48px; border: 1px solid #5A4520; border-radius: 12px; background: #1B140A; color: var(--gold); font: 800 17px 'Manrope', sans-serif; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Подарок, который <span class="gold">точно пригодится</span></h1>
+    <p class="lead">Нейросеть сначала задаст вам вопросы, а потом предложит идеи. Скопируйте и отправьте в ChatGPT, Claude или Алису.</p>
+  </div>
+  <h2>Главный запрос</h2>
+  <div class="item"><b>Подарок любому человеку</b><div class="q">Помоги выбрать подарок на Новый год для [мамы]. Не советуй сразу. Сначала задай мне 3 вопроса: чем этот человек любит заниматься, что у него недавно сломалось или закончилось и какой бюджет. После моих ответов предложи 5 идей, до которых я сам бы не додумался. Для каждой напиши, почему она подойдёт и где её купить.</div><button class="cp" type="button">Скопировать</button></div>
+  <h2>Ещё варианты</h2>
+  <div class="item"><b>Коллегам</b><div class="q">Нужно подарить мелочи [10] коллегам, бюджет [3 000 тенге] на человека. Предложи 5 вариантов, которые не выбросят через неделю.</div><button class="cp" type="button">Скопировать</button></div>
+  <div class="item"><b>Мужу или жене</b><div class="q">Помоги выбрать подарок [мужу]. Задай мне 5 вопросов о нём, потом предложи 3 подарка и 1 впечатление вместо вещи.</div><button class="cp" type="button">Скопировать</button></div>
+  <div class="item"><b>Открытка</b><div class="q">Напиши тёплое поздравление с Новым годом для [мамы], 4 строки, без штампов. Упомяни: [дача, её внуки].</div><button class="cp" type="button">Скопировать</button></div>
+
+  <h2>Хотите, чтобы ИИ работал на ваш бизнес?</h2>
+  <p class="lead">Покажу, как сделать из ИИ личного помощника для дел и бизнеса.</p>
+  <a class="btn" href="https://valeriy-ai-praktikum.pages.dev/?src=ny">Подробнее об ИИ-практикуме</a>
+  <p class="end">Валерий Просоленко · С наступающим 2027! 🎄</p>
+</div>
+<script>
+document.querySelectorAll(".cp").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var q = b.previousElementSibling, done = function () { b.textContent = "Скопировано"; setTimeout(function () { b.textContent = "Скопировать"; }, 1800); };
+    var sel = function () { var r = document.createRange(); r.selectNodeContents(q); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { if (document.execCommand("copy")) return done(); } catch (e) {} b.textContent = "Текст выделен, нажмите «Копировать»"; };
+    if (navigator.clipboard) navigator.clipboard.writeText(q.textContent).then(done, sel); else sel();
+  });
+});
+</script>
+</body>
+</html>
